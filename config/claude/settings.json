@@ -64,6 +64,18 @@
   "spinnerTipsEnabled": false,
   "effortLevel": "xhigh",
   "autoUpdatesChannel": "latest",
+  "skillOverrides": {
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:git-commit": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:xelians-code-review": "off",
+    "anthropic-skills:xlsx": "off"
+  },
   "theme": "auto",
   "showTurnDuration": true,
   "outputStyle": "Concise",
