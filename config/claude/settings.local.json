@@ -7,7 +7,8 @@
   "enabledPlugins": {
     "roslyn-ls@local": true,
     "comment-diet@local": true,
-    "peren@local": true
+    "peren@local": true,
+    "naming@local": true
   },
   "extraKnownMarketplaces": {
     "local": {
