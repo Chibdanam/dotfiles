@@ -65,8 +65,8 @@ ticket : `$GF split <Detail>` crée `PR/#<id>-Sujet-Detail` et s'y place.
   côté parent.
 - Conflit pendant le rebase : le résoudre, `git rebase --continue`, relancer `gf land`. `rerere`
   rejoue ensuite les résolutions déjà faites.
-- Les agents (Multica ou autres) qui travaillent pour l'utilisateur produisent des feuilles comme les
-  autres : squashées par `gf land`.
+- Les agents qui travaillent pour l'utilisateur produisent des feuilles comme les autres : squashées
+  par `gf land`.
 - **Le travail d'un collègue garde ses commits** : `$GF land --keep <branche>` rebase et avance le
   parent en fast-forward, auteurs et commits intacts, branche conservée.
 - Contraintes de worktree : la feuille se pose depuis l'arbre où elle est extraite, et le parent ne
