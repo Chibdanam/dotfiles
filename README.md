@@ -56,7 +56,7 @@ The `git` module keeps the identity already in place; a machine without one take
 
 The `claude` module installs user-scoped Claude Code configuration into `~/.claude/`. The default settings disable Claude attribution in commits and pull requests, run in auto mode, ask for approval only on a short list of destructive or remote commands (`rm -rf`, `sudo`, force push, `git reset --hard`, `ssh`…), and block reading secrets outright. `settings.json` and `CLAUDE.md` are copied as-is (or merged with their `.local` layer, see [Branches](#branches)) and overwritten on every install: settings saved by `/effort`, `/model` or `/config` must be reported into the tracked file to survive.
 
-After generating `settings.json` and copying `CLAUDE.md`, the module re-runs the Claude integrations of herdr (`herdr integration install claude`), rtk (`rtk init -g`) and codegraph (`codegraph install`) when those tools are installed, so their hooks, MCP server and `CLAUDE.md` blocks survive every install. Their output is owned by each tool and not versioned here.
+After generating `settings.json` and copying `CLAUDE.md`, the module re-runs the Claude integrations of herdr (`herdr integration install claude`) and rtk (`rtk init -g`) when those tools are installed, so their hooks and `CLAUDE.md` blocks survive every install. Their output is owned by each tool and not versioned here.
 
 ## Machine-local configuration
 
@@ -144,7 +144,6 @@ New files need no mechanism: skills, commands and `config/zsh/*.zsh` are picked 
 |------|--------------|-------------|
 | claude code | curl | AI coding assistant |
 | rtk | mise (github) | Compresses command output for Claude Code |
-| codegraph | curl | Code graph MCP server for Claude Code |
 | opencode | curl | AI coding assistant (OpenCode 2) |
 | zoxide | mise | Smart cd |
 | delta | mise | Git diff viewer |
@@ -220,7 +219,7 @@ New files need no mechanism: skills, commands and `config/zsh/*.zsh` are picked 
 | `f` | Herdr space sessionizer (select `~/dev` project, focus/create space with Claude/run/vim tabs) |
 | `ff` | Fuzzy find files, open in nvim |
 | `z <dir>` | Smart cd with zoxide |
-| `update-all` | Run every updater (apt, mise, Claude Code, herdr, codegraph, opencode, rustup, snap, zinit, nvim plugins); a failing step doesn't stop the rest, the summary lists ok / skipped / failed |
+| `update-all` | Run every updater (apt, mise, Claude Code, herdr, opencode, rustup, snap, zinit, nvim plugins); a failing step doesn't stop the rest, the summary lists ok / skipped / failed |
 
 ### WSL Integration
 

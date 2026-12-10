@@ -21,10 +21,9 @@ $ARGUMENTS
 
 ## Méthode (dans cet ordre)
 
-1. **CodeGraph d'abord** si `.codegraph/` existe à la racine : `codegraph_explore` (ou `codegraph explore "<question>"`) — symboles, source et chemins d'appel en un aller-retour, avant tout grep/Read.
-2. **Balayage large → agent Explore** : pour un état des lieux ou un audit multi-fichiers, délègue à un agent Explore (lecture seule) plutôt que d'enchaîner les lectures dans le contexte principal.
-3. **Erreur/stack** : remonte du symptôme vers la cause, en citant chaque maillon avec `fichier:ligne`.
-4. **Déduplique** : si le même problème apparaît N fois, un seul cas distinct + nombre d'occurrences.
+1. **Balayage large → agent Explore** : pour un état des lieux ou un audit multi-fichiers, délègue à un agent Explore (lecture seule) plutôt que d'enchaîner les lectures dans le contexte principal.
+2. **Erreur/stack** : remonte du symptôme vers la cause, en citant chaque maillon avec `fichier:ligne`.
+3. **Déduplique** : si le même problème apparaît N fois, un seul cas distinct + nombre d'occurrences.
 
 ## Restitution (en français, bullet points courts et structurés)
 

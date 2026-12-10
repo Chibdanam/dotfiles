@@ -101,10 +101,6 @@ install_claude_config() {
         rtk init -g --auto-patch
         echo "  - rtk hook"
     fi
-    if command -v codegraph &> /dev/null; then
-        codegraph install --target claude --location global --yes
-        echo "  - codegraph MCP + hook"
-    fi
 
     # Signing in opens a browser: the one step left to whoever sits there.
     if command -v claude &> /dev/null &&

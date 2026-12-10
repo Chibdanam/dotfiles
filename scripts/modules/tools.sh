@@ -27,15 +27,6 @@ install_tools() {
     echo "Installing rtk..."
     mise use --global github:rtk-ai/rtk@latest
 
-    # Install codegraph (code graph MCP server for Claude Code). Self-updates
-    # with `codegraph upgrade`, run by update-all.
-    if ! command -v codegraph &> /dev/null; then
-        echo "Installing codegraph..."
-        curl -fsSL https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | sh
-    else
-        echo "codegraph already installed"
-    fi
-
     # Install OpenCode 2 into ~/.opencode/bin, already on PATH via .zshrc; the
     # installer also drops an `opencode2` alias next to it. An existing V1
     # install moves over with `opencode upgrade --major`.

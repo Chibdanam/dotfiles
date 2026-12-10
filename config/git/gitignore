@@ -20,8 +20,6 @@ mise.local.toml
 **/.claude/settings.local.json
 CLAUDE.local.md
 
-.codegraph/
-
 # Worktrees live inside their repo
 .worktrees/
 .claude/worktrees/
