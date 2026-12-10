@@ -85,6 +85,9 @@ install_claude_config() {
     if [[ -d "$SOURCE_DIR/skills" ]]; then
         cp -R "$SOURCE_DIR/skills/." "$TARGET_DIR/skills/"
     fi
+    # Reference files that CLAUDE.md points to, read on demand.
+    mkdir -p "$TARGET_DIR/refs"
+    cp -R "$SOURCE_DIR/refs/." "$TARGET_DIR/refs/"
     cp "$SOURCE_DIR/commands/"*.md "$TARGET_DIR/commands/"
 
     # Tool integrations patch settings.json and CLAUDE.md themselves, and both
@@ -114,6 +117,7 @@ install_claude_config() {
     echo "  - CLAUDE.md: $TARGET_DIR/CLAUDE.md"
     echo "  - Statusline:$TARGET_DIR/statusline.sh"
     echo "  - Skills:    $TARGET_DIR/skills"
+    echo "  - Refs:      $TARGET_DIR/refs"
     echo "  - Commands:  $TARGET_DIR/commands"
 }
 
