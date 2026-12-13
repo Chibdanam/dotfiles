@@ -58,6 +58,16 @@ add_notice() {
     printf '%s\n' "$1" >> "$NOTICES_FILE"
 }
 
+# SSH keys are named id_<type>_<service>_<machine>[_<usage>], words joined by
+# "-" inside a part: id_ed25519_github_vps-cogo_signing. <machine> is
+# DOTFILES_MACHINE, or the short hostname in lower case.
+DOTFILES_MACHINE="${DOTFILES_MACHINE:-$(hostname -s | tr '[:upper:]' '[:lower:]')}"
+
+ssh_key_path() {
+    local type="$1" service="$2" usage="${3:-}"
+    echo "$HOME/.ssh/id_${type}_${service}_${DOTFILES_MACHINE}${usage:+_$usage}"
+}
+
 print_notices() {
     if [[ ! -s "$NOTICES_FILE" ]]; then
         return

@@ -31,12 +31,13 @@ setup_git_identity() {
     git config --file "$git_local" user.email "$email"
 }
 
-# Commits signed with ~/.ssh/id_ed25519_signing (created by the ssh module),
-# through git-ssh-sign. A machine that already names a signing key is left
-# alone, whatever that key is.
+# Commits signed with ~/.ssh/id_ed25519_github_<machine>_signing (created by
+# the ssh module), through git-ssh-sign. A machine that already names a
+# signing key is left alone, whatever that key is.
 setup_git_signing() {
     local git_local="$1"
-    local key="$HOME/.ssh/id_ed25519_signing.pub"
+    local key
+    key="$(ssh_key_path ed25519 github signing).pub"
     local signers="$HOME/.ssh/allowed_signers"
 
     if [[ -n "$(git config --file "$git_local" user.signingkey || true)" ]]; then

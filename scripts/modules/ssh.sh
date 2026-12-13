@@ -76,15 +76,19 @@ setup_ssh() {
     mkdir -p "$SSH_DIR"
     chmod 700 "$SSH_DIR"
 
-    ssh_host github.com "$SSH_DIR/id_ed25519" ed25519
+    ssh_host github.com "$(ssh_key_path ed25519 github)" ed25519
     ssh_registered github.com "successfully authenticated" \
         "GitHub (Settings, SSH and GPG keys, authentication key)"
 
-    # The key git signs commits with (scripts/modules/git.sh wires it).
-    local signing="$SSH_DIR/id_ed25519_signing"
-    if [[ ! -f "$signing" ]]; then
+    # The key git signs commits with (scripts/modules/git.sh wires it). A
+    # machine whose git already names a signing key keeps that one.
+    local signing
+    signing="$(ssh_key_path ed25519 github signing)"
+    if [[ -n "$(git config --global --includes --get user.signingkey 2> /dev/null || true)" ]]; then
+        echo "  - signing key: git already names one"
+    elif [[ ! -f "$signing" ]]; then
         ssh_key "$signing" ed25519 signing
-        add_notice "Register this key in GitHub (Settings, SSH and GPG keys, signing key): $(cat "$signing.pub")"
+        add_notice "Register the signing key in GitHub: gh auth refresh -h github.com -s admin:ssh_signing_key && gh ssh-key add ${signing/#$HOME/\~}.pub --type signing --title $(basename "$signing")"
     else
         echo "  - $(basename "$signing"): already there"
     fi

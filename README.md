@@ -50,7 +50,7 @@ Every module looks at what is in place before acting, so the install can be run 
 
 The `docker` module installs Docker Engine from Docker's apt repository and puts the user in the `docker` group, which amounts to root on the machine. On WSL it does nothing: Docker comes from Docker Desktop there.
 
-The `ssh` module creates a key for GitHub and one for signing commits, each with its `~/.ssh/config` entry, unless that file already names the host or the key exists. Public bootstrap downloads use HTTPS, so a fresh shell works before the GitHub key is registered.
+The `ssh` module creates a key for GitHub, with its `~/.ssh/config` entry, unless that file already names the host, and one for signing commits, unless git already names one. Keys are named `id_<type>_<service>_<machine>[_<usage>]`, words joined by `-` inside a part: `id_ed25519_github_vps-cogo` and `id_ed25519_github_vps-cogo_signing` on the machine `vps-cogo`. `<machine>` is `DOTFILES_MACHINE`, or the short hostname in lower case. Public bootstrap downloads use HTTPS, so a fresh shell works before the GitHub key is registered.
 
 The `git` module keeps the identity already in place; a machine without one takes `DOTFILES_GIT_NAME` and `DOTFILES_GIT_EMAIL`, or asks. It turns on signed commits and tags with the signing key, unless `~/.gitconfig.local` already names one.
 
